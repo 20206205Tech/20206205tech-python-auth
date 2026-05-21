@@ -1,4 +1,6 @@
-from fastapi import Depends, HTTPException, status
+from typing import Optional
+
+from fastapi import Depends, Header, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from .enums import UserRole
@@ -8,8 +10,20 @@ from .security import verify_token
 security = HTTPBearer()
 
 
+def require_request_id(
+    request_id: Optional[str] = Header(None, alias="request-id"),
+) -> str:
+    if not request_id:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Request-Id header is required",
+        )
+    return request_id
+
+
 def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(security),
+    _request_id: str = Depends(require_request_id),
 ) -> CurrentUser:
     token = credentials.credentials
     payload = verify_token(token)
