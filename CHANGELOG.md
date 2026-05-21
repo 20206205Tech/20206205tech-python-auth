@@ -1,6 +1,14 @@
 # CHANGELOG
 
 
+## v0.3.0 (2026-05-21)
+
+### Features
+
+- Add require_kong_secret function for header validation
+  ([`5acaa9c`](https://github.com/20206205Tech/20206205tech-python-auth/commit/5acaa9ca36fcb9c4f224d35454cbf31cb198feaa))
+
+
 ## v0.2.1 (2026-05-21)
 
 ### Bug Fixes
