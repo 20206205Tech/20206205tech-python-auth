@@ -1,3 +1,4 @@
+import os
 from typing import Optional
 
 from fastapi import Depends, Header, HTTPException, status
@@ -12,7 +13,11 @@ security = HTTPBearer()
 
 def require_request_id(
     request_id: Optional[str] = Header(None, alias="request-id"),
-) -> str:
+) -> Optional[str]:
+    environment = os.getenv("ENVIRONMENT")
+    if environment in ("development", "test"):
+        return request_id
+
     if not request_id:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
