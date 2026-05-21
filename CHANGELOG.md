@@ -1,6 +1,14 @@
 # CHANGELOG
 
 
+## v0.2.1 (2026-05-21)
+
+### Bug Fixes
+
+- Environment
+  ([`2cb3e7e`](https://github.com/20206205Tech/20206205tech-python-auth/commit/2cb3e7e8e0c7a1d51a74af45a40109d479f1cba8))
+
+
 ## v0.2.0 (2026-05-21)
 
 ### Features
