@@ -26,9 +26,33 @@ def require_request_id(
     return request_id
 
 
+def require_kong_secret(
+    kong_secret: Optional[str] = Header(None, alias="request-kong-secret"),
+) -> Optional[str]:
+    environment = os.getenv("ENVIRONMENT")
+    if environment in ("development", "test"):
+        return kong_secret
+
+    if not kong_secret:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Request-Kong-Secret header is required",
+        )
+
+    expected_secret = os.getenv("REQUEST_KONG_SECRET")
+    if kong_secret != expected_secret:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid Request-Kong-Secret",
+        )
+
+    return kong_secret
+
+
 def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(security),
     _request_id: str = Depends(require_request_id),
+    _kong_secret: str = Depends(require_kong_secret),
 ) -> CurrentUser:
     token = credentials.credentials
     payload = verify_token(token)
