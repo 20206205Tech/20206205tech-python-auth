@@ -1,6 +1,14 @@
 # CHANGELOG
 
 
+## v0.2.0 (2026-05-21)
+
+### Features
+
+- Request-id ([#4](https://github.com/20206205Tech/20206205tech-python-auth/pull/4),
+  [`3159080`](https://github.com/20206205Tech/20206205tech-python-auth/commit/315908055c3b31ddbfd3153e6d9cb9d6794814ce))
+
+
 ## v0.1.0 (2026-05-19)
 
 ### Features
